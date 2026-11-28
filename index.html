@@ -285,6 +285,8 @@
             </div>
           </div>
 
+          <p class="certs-hint">Di chuột để xem nhanh · Nhấn để phóng to chứng chỉ.</p>
+
           <ul class="cert-list">
             <li class="cert-item">
               <div class="cert-main">
@@ -293,12 +295,20 @@
               </div>
               <span class="cert-badge">INFRA</span>
             </li>
-            <li class="cert-item">
+            <li class="cert-item has-preview" tabindex="0" role="button" aria-label="Xem chứng chỉ Azure Data Fundamentals" data-cert="assets/certs/cert-azure-data-fundamentals.jpg" data-cert-title="Azure Data Fundamentals" data-cert-meta="DataPot · Microsoft Official Course · 30/08/2023" data-cert-ratio="landscape">
               <div class="cert-main">
                 <span class="cert-name">Azure Data Fundamentals</span>
                 <span class="cert-org">DataPot</span>
               </div>
-              <span class="cert-badge">CLOUD</span>
+              <div class="cert-right">
+                <span class="cert-preview-icon" title="Di chuột hoặc nhấn để xem chứng chỉ" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                </span>
+                <span class="cert-badge">CLOUD</span>
+              </div>
             </li>
             <li class="cert-item">
               <div class="cert-main">
@@ -307,19 +317,35 @@
               </div>
               <span class="cert-badge">CODE</span>
             </li>
-            <li class="cert-item">
+            <li class="cert-item has-preview" tabindex="0" role="button" aria-label="Xem chứng chỉ CCNA" data-cert="assets/certs/cert-ccna.jpg" data-cert-title="Cisco Certified Network Associate (CCNA)" data-cert-meta="BKACAD · 05/12/2019" data-cert-ratio="landscape">
               <div class="cert-main">
                 <span class="cert-name">CCNA</span>
                 <span class="cert-org">BKACAD</span>
               </div>
-              <span class="cert-badge">NET</span>
+              <div class="cert-right">
+                <span class="cert-preview-icon" title="Di chuột hoặc nhấn để xem chứng chỉ" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                </span>
+                <span class="cert-badge">NET</span>
+              </div>
             </li>
-            <li class="cert-item">
+            <li class="cert-item has-preview" tabindex="0" role="button" aria-label="Xem chứng chỉ ICDL Basic" data-cert="assets/certs/cert-icdl.jpg" data-cert-title="ICDL Profile Certificate" data-cert-meta="ICDL Vietnam / ICDL Asia · 04/04/2019" data-cert-ratio="portrait">
               <div class="cert-main">
                 <span class="cert-name">ICDL Basic</span>
                 <span class="cert-org">ICDL Vietnam</span>
               </div>
-              <span class="cert-badge">OFFICE</span>
+              <div class="cert-right">
+                <span class="cert-preview-icon" title="Di chuột hoặc nhấn để xem chứng chỉ" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                </span>
+                <span class="cert-badge">OFFICE</span>
+              </div>
             </li>
           </ul>
         </section>
@@ -641,6 +667,40 @@
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Floating Hover Preview Card for Certificates (Desktop) -->
+  <div class="cert-popover" id="certPopover" aria-hidden="true">
+    <div class="cert-popover-media">
+      <img id="certPopoverImg" alt="">
+    </div>
+    <div class="cert-popover-caption">
+      <div>
+        <strong id="certPopoverTitle"></strong>
+        <span id="certPopoverMeta"></span>
+      </div>
+      <span class="cert-popover-hint">Nhấn để phóng to</span>
+    </div>
+  </div>
+
+  <!-- Fullscreen Lightbox Modal for Certificates (Click / Mobile Tap) -->
+  <div class="cert-modal" id="certModal" role="dialog" aria-modal="true" aria-labelledby="certModalTitle" hidden>
+    <div class="cert-modal-dialog">
+      <div class="cert-modal-header">
+        <div>
+          <h3 id="certModalTitle"></h3>
+          <p id="certModalMeta"></p>
+        </div>
+        <button type="button" class="cert-modal-close" id="certModalClose" aria-label="Đóng cửa sổ xem chứng chỉ">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="cert-modal-body">
+        <img id="certModalImg" alt="">
+      </div>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>

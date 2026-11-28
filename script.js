@@ -242,4 +242,155 @@
 
     revealEls.forEach((el) => observer.observe(el));
   }
+
+  /* ------------------------------------------------------------------------
+     6. Certificate Hover Preview Popover & Fullscreen Lightbox Modal
+     ------------------------------------------------------------------------ */
+  const certItems = Array.from(document.querySelectorAll(".cert-item[data-cert]"));
+  const certPopover = document.getElementById("certPopover");
+  const certPopoverImg = document.getElementById("certPopoverImg");
+  const certPopoverTitle = document.getElementById("certPopoverTitle");
+  const certPopoverMeta = document.getElementById("certPopoverMeta");
+
+  const certModal = document.getElementById("certModal");
+  const certModalImg = document.getElementById("certModalImg");
+  const certModalTitle = document.getElementById("certModalTitle");
+  const certModalMeta = document.getElementById("certModalMeta");
+  const certModalClose = document.getElementById("certModalClose");
+
+  let activeCertAnchor = null;
+  let lastFocusedEl = null;
+
+  function canUseHoverPopover() {
+    return (
+      window.innerWidth > 900 &&
+      window.matchMedia &&
+      window.matchMedia("(hover: hover)").matches
+    );
+  }
+
+  function positionCertPopover(anchor) {
+    if (!certPopover || !anchor) return;
+    const rect = anchor.getBoundingClientRect();
+    const isPortrait = anchor.getAttribute("data-cert-ratio") === "portrait";
+    const popW = certPopover.offsetWidth || (isPortrait ? 340 : 440);
+    const popH = certPopover.offsetHeight || (isPortrait ? 470 : 350);
+    const gap = 16;
+
+    let left = rect.right + gap;
+    if (left + popW > window.innerWidth - 16) {
+      left = Math.max(16, rect.left - popW - gap);
+    }
+
+    let top = rect.top + rect.height / 2 - popH / 2;
+    const minTop = 76;
+    const maxTop = Math.max(minTop, window.innerHeight - popH - 16);
+    top = Math.min(Math.max(top, minTop), maxTop);
+
+    certPopover.style.left = `${Math.round(left)}px`;
+    certPopover.style.top = `${Math.round(top)}px`;
+  }
+
+  function showCertPopover(item) {
+    if (!certPopover || !certPopoverImg || !canUseHoverPopover()) return;
+    if (certModal && !certModal.hidden) return;
+
+    const src = item.getAttribute("data-cert");
+    const title = item.getAttribute("data-cert-title") || "";
+    const meta = item.getAttribute("data-cert-meta") || "";
+    const isPortrait = item.getAttribute("data-cert-ratio") === "portrait";
+    if (!src) return;
+
+    activeCertAnchor = item;
+    certPopover.classList.toggle("is-portrait", isPortrait);
+    if (certPopoverTitle) certPopoverTitle.textContent = title;
+    if (certPopoverMeta) certPopoverMeta.textContent = meta;
+    certPopoverImg.alt = `Chứng chỉ ${title}`;
+
+    if (certPopoverImg.getAttribute("src") !== src) {
+      certPopoverImg.src = src;
+    }
+
+    positionCertPopover(item);
+    certPopover.classList.add("is-visible");
+    certPopover.setAttribute("aria-hidden", "false");
+  }
+
+  function hideCertPopover() {
+    if (!certPopover) return;
+    activeCertAnchor = null;
+    certPopover.classList.remove("is-visible");
+    certPopover.setAttribute("aria-hidden", "true");
+  }
+
+  if (certPopoverImg) {
+    certPopoverImg.addEventListener("load", () => {
+      if (activeCertAnchor && certPopover && certPopover.classList.contains("is-visible")) {
+        positionCertPopover(activeCertAnchor);
+      }
+    });
+  }
+
+  function openCertModal(item) {
+    if (!certModal || !certModalImg) return;
+    const src = item.getAttribute("data-cert");
+    const title = item.getAttribute("data-cert-title") || "";
+    const meta = item.getAttribute("data-cert-meta") || "";
+    if (!src) return;
+
+    hideCertPopover();
+    lastFocusedEl = document.activeElement;
+
+    certModalImg.src = src;
+    certModalImg.alt = `Chứng chỉ ${title}`;
+    if (certModalTitle) certModalTitle.textContent = title;
+    if (certModalMeta) certModalMeta.textContent = meta;
+
+    certModal.hidden = false;
+    document.body.style.overflow = "hidden";
+    if (certModalClose) certModalClose.focus();
+  }
+
+  function closeCertModal() {
+    if (!certModal || certModal.hidden) return;
+    certModal.hidden = true;
+    document.body.style.overflow = "";
+    if (lastFocusedEl && typeof lastFocusedEl.focus === "function") {
+      lastFocusedEl.focus();
+    }
+  }
+
+  certItems.forEach((item) => {
+    item.addEventListener("mouseenter", () => showCertPopover(item));
+    item.addEventListener("mouseleave", hideCertPopover);
+    item.addEventListener("focus", () => showCertPopover(item));
+    item.addEventListener("blur", hideCertPopover);
+    item.addEventListener("click", () => openCertModal(item));
+    item.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openCertModal(item);
+      }
+    });
+  });
+
+  if (certModalClose) {
+    certModalClose.addEventListener("click", closeCertModal);
+  }
+
+  if (certModal) {
+    certModal.addEventListener("click", (e) => {
+      if (e.target === certModal) closeCertModal();
+    });
+  }
+
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      closeCertModal();
+      hideCertPopover();
+    }
+  });
+
+  window.addEventListener("scroll", hideCertPopover, { passive: true });
+  window.addEventListener("resize", hideCertPopover, { passive: true });
 })();
