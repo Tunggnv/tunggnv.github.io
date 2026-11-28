@@ -1,44 +1,647 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My CV</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-    html, body {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background-color: #1e1e24;
-    }
-    .embed-container {
-      position: relative;
-      width: 100%;
-      height: 100%;
-    }
-    iframe {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      border: none;
-    }
-  </style>
+  <title>Nguyễn Việt Tùng — Chuyên viên Quản trị Hệ thống</title>
+  <meta name="description" content="Hồ sơ năng lực (CV) của Nguyễn Việt Tùng — Chuyên viên Quản trị Hệ thống với hơn 4 năm kinh nghiệm thiết kế, vận hành và tối ưu hạ tầng CNTT On-Premises & Cloud tại tổ chức Tài chính – Ngân hàng.">
+  <meta property="og:title" content="Nguyễn Việt Tùng — Chuyên viên Quản trị Hệ thống">
+  <meta property="og:description" content="Hạ tầng CNTT On-Premises & Cloud · Tài chính – Ngân hàng · Uptime >99.9% · An toàn thông tin doanh nghiệp.">
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="https://tunggnv.github.io/">
+  <meta property="og:image" content="https://tunggnv.github.io/assets/avatar.jpg">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F172A'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='22' fill='%23F8FAFC' letter-spacing='-0.5'%3ENVT%3C/text%3E%3Ccircle cx='52' cy='14' r='4.5' fill='%2314B8A6'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="embed-container">
-    <iframe 
-      loading="lazy" 
-      src="https://www.canva.com/design/DAHV75WmMTI/thhnNVr8nShNmDLSAyg1OQ/view?embed" 
-      allowfullscreen="allowfullscreen" 
-      allow="fullscreen">
-    </iframe>
-  </div>
+  <!-- Sticky Top Utility Navigation -->
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <a href="#top" class="brand" aria-label="Về đầu trang">
+        <span class="brand-badge">NVT</span>
+        <span class="brand-text">
+          <strong>Nguyễn Việt Tùng</strong>
+          <small>System Administrator</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Điều hướng hồ sơ">
+        <a href="#profile" class="nav-link active">Giới thiệu</a>
+        <a href="#experience" class="nav-link">Kinh nghiệm</a>
+        <a href="#skills" class="nav-link">Kỹ năng</a>
+        <a href="#education" class="nav-link">Học vấn &amp; Chứng chỉ</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Chuyển đổi giao diện Sáng / Tối" title="Chuyển chế độ Sáng / Tối">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <button type="button" class="btn-primary" id="printBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 9V2h12v7"></path>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect width="12" height="8" x="6" y="14"></rect>
+          </svg>
+          <span>In / Xuất PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="cv-shell">
+    <!-- Hero Masthead -->
+    <section id="profile" class="hero-card reveal">
+      <div class="hero-bg-grid" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-teal" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-wine" aria-hidden="true"></div>
+
+      <div class="hero-main">
+        <div class="hero-identity">
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>HẠ TẦNG TÀI CHÍNH – NGÂN HÀNG · ON-PREMISES &amp; CLOUD</span>
+          </div>
+
+          <h1 class="hero-name">NGUYỄN VIỆT TÙNG</h1>
+          <p class="hero-role">Chuyên viên Quản trị Hệ thống <span class="role-sep" aria-hidden="true">/</span> <span class="role-en">System Administrator</span></p>
+
+          <p class="hero-summary">
+            Chuyên viên Quản trị Hệ thống với hơn 4 năm kinh nghiệm thiết kế, vận hành và tối ưu hạ tầng CNTT On-Premises &amp; Cloud tại tổ chức Tài chính – Ngân hàng. Cam kết duy trì tính liên tục của dịch vụ với <strong>Uptime &gt;99.9%</strong> và tuân thủ nghiêm ngặt các tiêu chuẩn <strong>An toàn thông tin doanh nghiệp</strong>.
+          </p>
+
+          <div class="contact-strip" aria-label="Thông tin liên hệ">
+            <div class="contact-chip">
+              <a href="tel:0334858988" class="contact-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                </svg>
+                <span class="mono-num">033 4858 988</span>
+              </a>
+              <button type="button" class="copy-mini" data-copy="0334858988" data-label="số điện thoại" aria-label="Sao chép số điện thoại" title="Sao chép số điện thoại">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                </svg>
+              </button>
+            </div>
+
+            <div class="contact-chip">
+              <a href="mailto:tungg.nv@gmail.com" class="contact-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+                <span>tungg.nv@gmail.com</span>
+              </a>
+              <button type="button" class="copy-mini" data-copy="tungg.nv@gmail.com" data-label="email" aria-label="Sao chép email" title="Sao chép email">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                </svg>
+              </button>
+            </div>
+
+            <div class="contact-chip">
+              <span class="contact-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                <span>Hai Bà Trưng, Hà Nội</span>
+              </span>
+            </div>
+
+            <div class="contact-chip">
+              <a href="https://www.linkedin.com/in/tunggnv" target="_blank" rel="noopener noreferrer" class="contact-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                  <rect width="4" height="12" x="2" y="9"></rect>
+                  <circle cx="4" cy="4" r="2"></circle>
+                </svg>
+                <span>linkedin.com/in/tunggnv</span>
+                <svg class="ext-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7M7 7h10v10"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-portrait-wrap">
+          <div class="portrait-frame">
+            <img src="assets/avatar.jpg" alt="Ảnh chân dung Nguyễn Việt Tùng" width="600" height="600">
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI Highlight Strip -->
+      <div class="hero-metrics" aria-label="Điểm nhấn hồ sơ">
+        <div class="metric-item">
+          <span class="metric-value mono-num">&gt; 99.9%</span>
+          <span class="metric-label">Cam kết Uptime dịch vụ</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-value mono-num">4+ Năm</span>
+          <span class="metric-label">Hạ tầng Tài chính – Ngân hàng</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-value mono-num">06/2017</span>
+          <span class="metric-label">Kinh nghiệm CNTT thực chiến</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-value mono-num">5 Chứng chỉ</span>
+          <span class="metric-label">DevOps · Azure · Python · CCNA</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Two-Column Content Grid -->
+    <div class="cv-grid">
+      <!-- Left Sidebar: Skills, Education, Certifications -->
+      <aside class="cv-sidebar" aria-label="Kỹ năng, Học vấn và Chứng chỉ">
+        <!-- Skills Card -->
+        <section id="skills" class="panel reveal">
+          <div class="panel-header">
+            <div class="section-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="8" height="8" x="3" y="3" rx="2"></rect>
+                <path d="M7 11v4a2 2 0 0 0 2 2h4"></path>
+                <rect width="8" height="8" x="13" y="13" rx="2"></rect>
+              </svg>
+            </div>
+            <div>
+              <h2 class="section-title">Kỹ năng chuyên môn</h2>
+              <p class="section-sub">SKILLS &amp; INFRASTRUCTURE</p>
+            </div>
+          </div>
+
+          <p class="skills-hint">Nhấn vào bất kỳ thẻ công nghệ nào để đánh dấu kinh nghiệm tương ứng.</p>
+
+          <div class="skill-groups">
+            <div class="skill-group">
+              <h3 class="skill-group-title">Hệ điều hành &amp; Ảo hóa</h3>
+              <div class="tag-list">
+                <button type="button" class="skill-tag" data-filter="server">Windows Server, Linux</button>
+                <button type="button" class="skill-tag" data-filter="virtualization">VMware ESXi &amp; Hyper-V</button>
+              </div>
+            </div>
+
+            <div class="skill-group">
+              <h3 class="skill-group-title">Mạng &amp; Cân bằng tải</h3>
+              <div class="tag-list">
+                <button type="button" class="skill-tag" data-filter="lb">Load Balancer, Reverse Proxy, HAProxy</button>
+              </div>
+            </div>
+
+            <div class="skill-group">
+              <h3 class="skill-group-title">Giám sát &amp; An toàn thông tin</h3>
+              <div class="tag-list">
+                <button type="button" class="skill-tag" data-filter="monitoring">Zabbix &amp; PRTG Network Monitor</button>
+                <button type="button" class="skill-tag" data-filter="patch">Patch &amp; Vulnerability Management</button>
+                <button type="button" class="skill-tag" data-filter="security">Kaspersky Endpoint</button>
+              </div>
+            </div>
+
+            <div class="skill-group">
+              <h3 class="skill-group-title">Định danh, Dịch vụ DN &amp; Sao lưu</h3>
+              <div class="tag-list">
+                <button type="button" class="skill-tag" data-filter="ad">AD, DNS, DHCP, GPO</button>
+                <button type="button" class="skill-tag" data-filter="m365">Microsoft 365, SharePoint</button>
+                <button type="button" class="skill-tag" data-filter="backup">Veeam Backup</button>
+              </div>
+            </div>
+
+            <div class="skill-group">
+              <h3 class="skill-group-title">Văn phòng &amp; Quản trị tài liệu</h3>
+              <div class="tag-list">
+                <button type="button" class="skill-tag" data-filter="procurement">Word, Excel, PowerPoint</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="stack-divider">
+            <span>Hệ sinh thái triển khai thực tế</span>
+          </div>
+
+          <div class="tag-list compact-tags">
+            <button type="button" class="skill-tag subtle" data-filter="cloud">Viettel Cloud</button>
+            <button type="button" class="skill-tag subtle" data-filter="lb">Nginx WAF</button>
+            <button type="button" class="skill-tag subtle" data-filter="firewall">Fortinet Firewall</button>
+            <button type="button" class="skill-tag subtle" data-filter="security">ELK Stack</button>
+            <button type="button" class="skill-tag subtle" data-filter="security">ManageEngine PAM360</button>
+            <button type="button" class="skill-tag subtle" data-filter="security">Privacy IDEA</button>
+            <button type="button" class="skill-tag subtle" data-filter="fileserver">OwnCloud / Nextcloud</button>
+            <button type="button" class="skill-tag subtle" data-filter="monitoring">Nagios</button>
+          </div>
+        </section>
+
+        <!-- Education Card -->
+        <section id="education" class="panel reveal">
+          <div class="panel-header">
+            <div class="section-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+              </svg>
+            </div>
+            <div>
+              <h2 class="section-title">Học vấn</h2>
+              <p class="section-sub">EDUCATION</p>
+            </div>
+          </div>
+
+          <div class="edu-card">
+            <div class="edu-top">
+              <h3 class="edu-degree">Kỹ sư phần mềm</h3>
+              <span class="period-pill mono-num">2013 – 2017</span>
+            </div>
+            <p class="edu-school">Đại học Công Nghiệp Hà Nội</p>
+          </div>
+        </section>
+
+        <!-- Certifications / Training Card -->
+        <section id="certifications" class="panel reveal">
+          <div class="panel-header">
+            <div class="section-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="6"></circle>
+                <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+              </svg>
+            </div>
+            <div>
+              <h2 class="section-title">Chứng chỉ &amp; Đào tạo</h2>
+              <p class="section-sub">CERTIFICATIONS / TRAINING</p>
+            </div>
+          </div>
+
+          <ul class="cert-list">
+            <li class="cert-item">
+              <div class="cert-main">
+                <span class="cert-name">DevOps</span>
+                <span class="cert-org">TechMaster</span>
+              </div>
+              <span class="cert-badge">INFRA</span>
+            </li>
+            <li class="cert-item">
+              <div class="cert-main">
+                <span class="cert-name">Azure Data Fundamentals</span>
+                <span class="cert-org">DataPot</span>
+              </div>
+              <span class="cert-badge">CLOUD</span>
+            </li>
+            <li class="cert-item">
+              <div class="cert-main">
+                <span class="cert-name">Python PCAP</span>
+                <span class="cert-org">BKACAD</span>
+              </div>
+              <span class="cert-badge">CODE</span>
+            </li>
+            <li class="cert-item">
+              <div class="cert-main">
+                <span class="cert-name">CCNA</span>
+                <span class="cert-org">BKACAD</span>
+              </div>
+              <span class="cert-badge">NET</span>
+            </li>
+            <li class="cert-item">
+              <div class="cert-main">
+                <span class="cert-name">ICDL Basic</span>
+                <span class="cert-org">ICDL Vietnam</span>
+              </div>
+              <span class="cert-badge">OFFICE</span>
+            </li>
+          </ul>
+        </section>
+
+        <!-- Direct Contact CTA Card (Screen only; hidden in print) -->
+        <section id="contact" class="panel contact-cta-panel reveal">
+          <div class="panel-header">
+            <div class="section-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+              </svg>
+            </div>
+            <div>
+              <h2 class="section-title">Kết nối nhanh</h2>
+              <p class="section-sub">DIRECT CONTACT</p>
+            </div>
+          </div>
+
+          <p class="cta-desc">Cần trao đổi về vận hành hạ tầng, dự án CNTT hoặc cơ hội hợp tác? Liên hệ trực tiếp qua các kênh bên dưới.</p>
+
+          <div class="cta-actions">
+            <a href="mailto:tungg.nv@gmail.com" class="cta-btn cta-btn-primary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+              <span>Gửi Email</span>
+            </a>
+            <a href="tel:0334858988" class="cta-btn cta-btn-secondary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+              <span class="mono-num">033 4858 988</span>
+            </a>
+            <a href="https://www.linkedin.com/in/tunggnv" target="_blank" rel="noopener noreferrer" class="cta-btn cta-btn-secondary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                <rect width="4" height="12" x="2" y="9"></rect>
+                <circle cx="4" cy="4" r="2"></circle>
+              </svg>
+              <span>Hồ sơ LinkedIn</span>
+            </a>
+          </div>
+        </section>
+      </aside>
+
+      <!-- Main Column: Work Experience Timeline -->
+      <div class="cv-main">
+        <section id="experience" class="panel experience-panel reveal">
+          <div class="panel-header exp-header">
+            <div class="exp-header-left">
+              <div class="section-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="20" height="14" x="2" y="7" rx="2" ry="2"></rect>
+                  <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                </svg>
+              </div>
+              <div>
+                <h2 class="section-title">Kinh nghiệm làm việc</h2>
+                <p class="section-sub">WORK EXPERIENCE</p>
+              </div>
+            </div>
+
+            <div class="active-filter-bar" id="filterBar" hidden>
+              <span>Đang nổi bật: <strong id="filterLabel"></strong></span>
+              <button type="button" class="clear-filter-btn" id="clearFilterBtn">Xóa lọc ×</button>
+            </div>
+          </div>
+
+          <div class="timeline">
+            <!-- Role 1: ASEAN Securities -->
+            <article class="timeline-item is-current" data-tags="server virtualization cloud lb firewall patch fileserver ad monitoring security m365 backup procurement">
+              <div class="timeline-marker" aria-hidden="true">
+                <span class="marker-dot"></span>
+              </div>
+
+              <div class="job-card">
+                <div class="job-header">
+                  <div>
+                    <div class="job-company-row">
+                      <h3 class="job-company">Công ty Cổ phần Chứng khoán ASEAN</h3>
+                      <span class="current-badge">Hiện tại</span>
+                    </div>
+                    <p class="job-title">Chuyên viên Quản trị hệ thống</p>
+                  </div>
+                  <span class="job-period mono-num">09/2023 – HIỆN TẠI</span>
+                </div>
+
+                <!-- 5 Structured Domain Pillars -->
+                <div class="pillar-grid">
+                  <!-- Pillar 1 -->
+                  <div class="pillar-card pillar-wide" data-tags="server virtualization cloud lb firewall patch fileserver">
+                    <h4 class="pillar-title">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect width="20" height="8" x="2" y="2" rx="2" ry="2"></rect>
+                        <rect width="20" height="8" x="2" y="14" rx="2" ry="2"></rect>
+                        <line x1="6" x2="6.01" y1="6" y2="6"></line>
+                        <line x1="6" x2="6.01" y1="18" y2="18"></line>
+                      </svg>
+                      <span>Hạ tầng Cloud &amp; On-Premises</span>
+                    </h4>
+                    <ul class="bullet-list">
+                      <li>Quản lý và vận hành hệ thống máy chủ On-Premises và Viettel Cloud: giám sát và cấp phát tài nguyên, VM, cài đặt và cấu hình môi trường.</li>
+                      <li>Triển khai và quản trị Nginx WAF, HAProxy, Load-balancer.</li>
+                      <li>Triển khai và quản trị hệ thống Patch Manager, Repo Linux Local.</li>
+                      <li>Quản trị hệ thống Firewall Fortinet, Viettel Edge Gateway.</li>
+                      <li>Triển khai và quản trị các file server nội bộ: Windows file server, Owncloud, Nextcloud.</li>
+                      <li>Phối hợp với Team Vận hành/Network xử lý và khắc phục sự cố.</li>
+                    </ul>
+                  </div>
+
+                  <!-- Pillar 2 -->
+                  <div class="pillar-card pillar-wide" data-tags="monitoring security">
+                    <h4 class="pillar-title">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        <path d="m9 12 2 2 4-4"></path>
+                      </svg>
+                      <span>Bảo mật &amp; Giám sát hệ thống</span>
+                    </h4>
+                    <ul class="bullet-list">
+                      <li>Quản trị hệ thống giám sát tập trung qua Zabbix và PRTG.</li>
+                      <li>Triển khai và vận hành hệ thống ELK, ManageEngine PAM360, Kaspersky Security Center (KSC/KES).</li>
+                      <li>Triển khai và quản trị hệ thống Privacy IDEA.</li>
+                      <li>Thực hiện update danh sách IOCs.</li>
+                    </ul>
+                  </div>
+
+                  <!-- Pillar 3 -->
+                  <div class="pillar-card" data-tags="ad">
+                    <h4 class="pillar-title">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></circle>
+                        <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                      </svg>
+                      <span>Active Directory &amp; DNS</span>
+                    </h4>
+                    <ul class="bullet-list">
+                      <li>Quản trị AD: quản lý User, Group, OU, GPO; tạo/chỉnh sửa/vô hiệu hoá tài khoản; mở khoá và reset mật khẩu.</li>
+                      <li>Quản lý Domain và các bản ghi DNS.</li>
+                    </ul>
+                  </div>
+
+                  <!-- Pillar 4 -->
+                  <div class="pillar-card" data-tags="m365 backup">
+                    <h4 class="pillar-title">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                        <path d="M3 5v14a9 3 0 0 0 18 0V5"></path>
+                        <path d="M3 12a9 3 0 0 0 18 0"></path>
+                      </svg>
+                      <span>Dịch vụ Doanh nghiệp &amp; Dữ liệu</span>
+                    </h4>
+                    <ul class="bullet-list">
+                      <li>Quản trị Microsoft 365, SharePoint.</li>
+                      <li>Quản trị backup bằng Veeam Replication &amp; Veeam Backup for MS365.</li>
+                    </ul>
+                  </div>
+
+                  <!-- Pillar 5 -->
+                  <div class="pillar-card pillar-wide pillar-compact" data-tags="procurement">
+                    <h4 class="pillar-title">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <path d="m9 15 2 2 4-4"></path>
+                      </svg>
+                      <span>Mua sắm &amp; Hợp đồng</span>
+                    </h4>
+                    <ul class="bullet-list">
+                      <li>Thực hiện quy trình mua sắm IT: thu thập yêu cầu, đánh giá và chấm thầu, soạn tờ trình, review hợp đồng.</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div class="job-tags" aria-label="Công nghệ sử dụng">
+                  <span>Viettel Cloud</span>
+                  <span>Nginx WAF</span>
+                  <span>HAProxy</span>
+                  <span>Fortinet</span>
+                  <span>Zabbix &amp; PRTG</span>
+                  <span>ELK</span>
+                  <span>PAM360</span>
+                  <span>KSC/KES</span>
+                  <span>Privacy IDEA</span>
+                  <span>AD &amp; DNS</span>
+                  <span>Microsoft 365</span>
+                  <span>Veeam</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Role 2: VPBank -->
+            <article class="timeline-item" data-tags="server patch backup security monitoring procurement">
+              <div class="timeline-marker" aria-hidden="true">
+                <span class="marker-dot"></span>
+              </div>
+
+              <div class="job-card">
+                <div class="job-header">
+                  <div>
+                    <h3 class="job-company">Ngân hàng TMCP Việt Nam Thịnh Vượng</h3>
+                    <p class="job-title">Chuyên viên chính Vận hành cơ sở hạ tầng</p>
+                  </div>
+                  <span class="job-period mono-num">06/2022 – 08/2023</span>
+                </div>
+
+                <ul class="bullet-list bullet-two-col">
+                  <li>Quản trị máy chủ, cập nhật bản vá, backup dữ liệu.</li>
+                  <li>Hardening End user OS image.</li>
+                  <li>Đánh giá cấu hình – lập kế hoạch thay thế/nâng cấp.</li>
+                  <li>Triển khai và quản trị hệ thống Nagios để giám sát SERVER &amp; UPS.</li>
+                  <li>Viết quy trình/hướng dẫn cài đặt – sử dụng.</li>
+                  <li>Viết tờ trình mua sắm, scorecard, chấm thầu.</li>
+                  <li>Phân bổ – phối hợp nhân lực; kiểm soát SLA/chất lượng.</li>
+                  <li>Nghiên cứu giải pháp nâng cao trải nghiệm người dùng &amp; hiệu quả vận hành.</li>
+                </ul>
+
+                <div class="job-tags" aria-label="Công nghệ sử dụng">
+                  <span>Server Admin</span>
+                  <span>OS Hardening</span>
+                  <span>Patch &amp; Backup</span>
+                  <span>Nagios (Server &amp; UPS)</span>
+                  <span>SLA &amp; SOP</span>
+                  <span>IT Procurement</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Role 3: ICDL Vietnam -->
+            <article class="timeline-item" data-tags="server ad fileserver procurement">
+              <div class="timeline-marker" aria-hidden="true">
+                <span class="marker-dot"></span>
+              </div>
+
+              <div class="job-card">
+                <div class="job-header">
+                  <div>
+                    <h3 class="job-company">Công ty Cổ phần ICDL Việt Nam</h3>
+                    <p class="job-title">Chuyên Viên Kỹ Thuật &amp; Triển Khai Hệ Thống</p>
+                  </div>
+                  <span class="job-period mono-num">02/2019 – 06/2022</span>
+                </div>
+
+                <ul class="bullet-list bullet-featured">
+                  <li>
+                    <strong>Hạ tầng Khảo thí Quốc tế:</strong>
+                    Đầu mối kỹ thuật tại Việt Nam phụ trách phân quyền, khởi tạo đợt thi, giám sát tính liên tục và khắc phục sự cố hệ thống thi chứng chỉ quốc tế.
+                  </li>
+                  <li>
+                    <strong>Quản trị Hệ thống &amp; Dịch vụ:</strong>
+                    Vận hành hệ thống máy chủ, cổng e-Learning, dịch vụ Mail doanh nghiệp, Tên miền và File Server phục vụ chia sẻ dữ liệu nội bộ.
+                  </li>
+                  <li>
+                    <strong>Đào tạo &amp; Tư vấn Chuyển giao:</strong>
+                    Tư vấn giải pháp nâng cấp phần cứng/phần mềm; trực tiếp chuyển giao công nghệ cho khối trường Đại học, Cao đẳng và các đối tác liên kết.
+                  </li>
+                </ul>
+
+                <div class="job-tags" aria-label="Công nghệ sử dụng">
+                  <span>Exam Infrastructure</span>
+                  <span>e-Learning</span>
+                  <span>Enterprise Mail</span>
+                  <span>Domain &amp; File Server</span>
+                  <span>Tech Transfer</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Role 4: Anh Duc JSC -->
+            <article class="timeline-item" data-tags="server backup">
+              <div class="timeline-marker" aria-hidden="true">
+                <span class="marker-dot"></span>
+              </div>
+
+              <div class="job-card">
+                <div class="job-header">
+                  <div>
+                    <h3 class="job-company">Công ty Cổ phần Anh Đức</h3>
+                    <p class="job-title">Kỹ thuật viên</p>
+                  </div>
+                  <span class="job-period mono-num">06/2017 – 01/2019</span>
+                </div>
+
+                <ul class="bullet-list">
+                  <li>Triển khai, lắp đặt và cấu hình hệ thống máy chủ, thiết bị lưu trữ (Storage), mạng văn phòng và máy trạm cho các dự án khách hàng.</li>
+                  <li>Thiết lập chính sách sao lưu dữ liệu định kỳ, bảo trì phần cứng/phần mềm định kỳ và hỗ trợ xử lý sự cố tại chỗ.</li>
+                </ul>
+
+                <div class="job-tags" aria-label="Công nghệ sử dụng">
+                  <span>Server &amp; Storage</span>
+                  <span>Office Network</span>
+                  <span>Backup Policy</span>
+                  <span>On-site Support</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="cv-footer">
+    <div class="footer-inner">
+      <p class="footer-copy"><strong>Nguyễn Việt Tùng</strong> · Chuyên viên Quản trị Hệ thống · Hà Nội</p>
+      <div class="footer-links">
+        <a href="tel:0334858988">033 4858 988</a>
+        <span aria-hidden="true">·</span>
+        <a href="mailto:tungg.nv@gmail.com">tungg.nv@gmail.com</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://www.linkedin.com/in/tunggnv" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <span aria-hidden="true">·</span>
+        <a href="#top" class="back-top">Lên đầu trang ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
 </body>
 </html>
