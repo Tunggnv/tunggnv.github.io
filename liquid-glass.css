@@ -266,6 +266,12 @@ body {
 }
 
 .brand-badge {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  min-height: 38px;
+  flex-shrink: 0;
+  aspect-ratio: 1 / 1;
   padding: 2px;
   border-radius: 999px;
   overflow: hidden;
@@ -278,6 +284,7 @@ body {
 .brand-avatar {
   width: 100%;
   height: 100%;
+  aspect-ratio: 1 / 1;
   border-radius: 999px;
   object-fit: cover;
   object-position: center 20%;
@@ -550,6 +557,8 @@ body {
 }
 
 .portrait-frame {
+  aspect-ratio: 1 / 1;
+  flex-shrink: 0;
   border-radius: 26px;
   padding: 5px;
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.42), rgba(45, 212, 191, 0.28), rgba(255, 255, 255, 0.12));
@@ -559,6 +568,11 @@ body {
 }
 
 .portrait-frame img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: center 20%;
   border-radius: 21px;
 }
 
