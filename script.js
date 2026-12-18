@@ -179,30 +179,13 @@
   const navContainer = document.querySelector(".nav-links");
   let navLockUntil = 0;
 
-  function moveNavLensTo(linkEl) {
-    if (!navLens || !navContainer || !linkEl) return;
-    if (window.getComputedStyle(navContainer).display === "none") return;
-    const x = linkEl.offsetLeft - 4;
-    const w = linkEl.offsetWidth;
-    navLens.style.width = `${w}px`;
-    navLens.style.transform = `translate3d(${x}px, 0, 0)`;
-    navLens.classList.add("is-ready");
-  }
-
-  function syncNavLensToActive() {
-    const activeLink = navLinks.find((l) => l.classList.contains("active")) || navLinks[0];
-    if (activeLink) moveNavLensTo(activeLink);
-  }
-
   function setActiveNavById(id) {
     navLinks.forEach((link) => {
       link.classList.toggle("active", link.getAttribute("href") === `#${id}`);
     });
-    syncNavLensToActive();
   }
 
   navLinks.forEach((link) => {
-    link.addEventListener("mouseenter", () => moveNavLensTo(link));
     link.addEventListener("click", () => {
       const targetId = (link.getAttribute("href") || "").replace(/^#/, "");
       if (targetId) {
@@ -211,10 +194,6 @@
       }
     });
   });
-
-  if (navContainer) {
-    navContainer.addEventListener("mouseleave", syncNavLensToActive);
-  }
 
   function updateActiveNav() {
     if (Date.now() < navLockUntil) return;
@@ -416,32 +395,4 @@
 
   window.addEventListener("scroll", hideCertPopover, { passive: true });
   window.addEventListener("resize", hideCertPopover, { passive: true });
-
-  /* ------------------------------------------------------------------------
-     7. Liquid Glass Specular Pointer Sheen & Initial Lens Sync
-     ------------------------------------------------------------------------ */
-  window.addEventListener("load", syncNavLensToActive);
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(syncNavLensToActive);
-  }
-
-  const canHoverPointer =
-    !prefersReducedMotion &&
-    window.matchMedia &&
-    window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-
-  if (canHoverPointer) {
-    const glassSurfaces = document.querySelectorAll(".hero-card, .panel, .job-card");
-    glassSurfaces.forEach((surface) => {
-      surface.addEventListener("pointermove", (e) => {
-        const rect = surface.getBoundingClientRect();
-        surface.style.setProperty("--mx", `${(e.clientX - rect.left).toFixed(1)}px`);
-        surface.style.setProperty("--my", `${(e.clientY - rect.top).toFixed(1)}px`);
-        surface.classList.add("is-pointer-active");
-      });
-      surface.addEventListener("pointerleave", () => {
-        surface.classList.remove("is-pointer-active");
-      });
-    });
-  }
 })();

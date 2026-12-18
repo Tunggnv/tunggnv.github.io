@@ -16,28 +16,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="liquid-glass.css">
 </head>
 <body>
-  <!-- Ambient Liquid Backdrop (Screen only; hidden in print) -->
-  <div class="liquid-backdrop" aria-hidden="true">
-    <div class="liquid-orb liquid-orb-1"></div>
-    <div class="liquid-orb liquid-orb-2"></div>
-    <div class="liquid-orb liquid-orb-3"></div>
-    <div class="liquid-orb liquid-orb-4"></div>
-    <div class="liquid-grid"></div>
-  </div>
-
-  <!-- SVG Optical Specular / Refraction Filter -->
-  <svg class="liquid-svg-defs" aria-hidden="true" focusable="false">
-    <defs>
-      <filter id="liquid-lens-filter" x="-10%" y="-10%" width="120%" height="120%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.012 0.012" numOctaves="2" seed="3" result="noise" />
-        <feGaussianBlur in="noise" stdDeviation="1.2" result="softNoise" />
-        <feDisplacementMap in="SourceGraphic" in2="softNoise" scale="4" xChannelSelector="R" yChannelSelector="G" />
-      </filter>
-    </defs>
-  </svg>
   <!-- Sticky Top Utility Navigation -->
   <header class="topbar" role="banner">
     <div class="topbar-inner">
@@ -52,7 +32,6 @@
       </a>
 
       <nav class="nav-links" aria-label="Điều hướng hồ sơ">
-        <span class="nav-lens" id="navLens" aria-hidden="true"></span>
         <a href="#profile" class="nav-link active">Giới thiệu</a>
         <a href="#experience" class="nav-link">Kinh nghiệm</a>
         <a href="#skills" class="nav-link">Kỹ năng</a>
@@ -85,10 +64,6 @@
   <main id="top" class="cv-shell">
     <!-- Hero Masthead -->
     <section id="profile" class="hero-card reveal">
-      <div class="hero-bg-grid" aria-hidden="true"></div>
-      <div class="hero-glow hero-glow-teal" aria-hidden="true"></div>
-      <div class="hero-glow hero-glow-wine" aria-hidden="true"></div>
-
       <div class="hero-main">
         <div class="hero-identity">
           <div class="status-pill">
