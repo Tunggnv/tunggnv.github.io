@@ -1,325 +1,72 @@
 (() => {
-  const root = document.documentElement;
-  const themeToggle = document.getElementById("themeToggle");
-  const printBtn = document.getElementById("printBtn");
-  const toast = document.getElementById("toast");
-
-  /* ------------------------------------------------------------------------
-     1. Theme Management (Light / Dark with localStorage)
-     ------------------------------------------------------------------------ */
-  const STORAGE_KEY = "tungnv-cv-theme";
-
-  function applyTheme(theme) {
-    root.setAttribute("data-theme", theme);
-    if (themeToggle) {
-      themeToggle.setAttribute(
-        "aria-label",
-        theme === "dark" ? "Chuyển sang giao diện Sáng" : "Chuyển sang giao diện Tối"
-      );
-    }
-  }
-
-  const savedTheme = (() => {
-    try {
-      return localStorage.getItem(STORAGE_KEY);
-    } catch {
-      return null;
-    }
-  })();
-
-  if (savedTheme === "dark" || savedTheme === "light") {
-    applyTheme(savedTheme);
-  } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
-    applyTheme("dark");
-  } else {
-    applyTheme("light");
-  }
-
-  if (themeToggle) {
-    themeToggle.addEventListener("click", () => {
-      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      applyTheme(next);
-      try {
-        localStorage.setItem(STORAGE_KEY, next);
-      } catch {
-        // Ignore storage restrictions in private mode
-      }
-    });
-  }
-
-  /* ------------------------------------------------------------------------
-     2. Print / Save PDF
-     ------------------------------------------------------------------------ */
+  const printBtn = document.getElementById('printBtn');
   if (printBtn) {
-    printBtn.addEventListener("click", () => {
-      window.print();
-    });
+    printBtn.addEventListener('click', () => window.print());
   }
 
-  /* ------------------------------------------------------------------------
-     3. Click-to-Copy Contact Info with Toast Feedback
-     ------------------------------------------------------------------------ */
+  // Copy to clipboard + toast
+  const toast = document.getElementById('toast');
   let toastTimer = null;
-
-  function showToast(message) {
+  function showToast(msg) {
     if (!toast) return;
-    toast.textContent = message;
-    toast.classList.add("is-visible");
-    window.clearTimeout(toastTimer);
-    toastTimer = window.setTimeout(() => {
-      toast.classList.remove("is-visible");
-    }, 2400);
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
   }
 
-  async function copyText(text) {
-    if (navigator.clipboard && window.isSecureContext) {
-      await navigator.clipboard.writeText(text);
-      return;
-    }
-    const ta = document.createElement("textarea");
-    ta.value = text;
-    ta.style.position = "fixed";
-    ta.style.opacity = "0";
-    document.body.appendChild(ta);
-    ta.select();
-    document.execCommand("copy");
-    document.body.removeChild(ta);
-  }
-
-  document.querySelectorAll("[data-copy]").forEach((btn) => {
-    btn.addEventListener("click", async () => {
-      const value = btn.getAttribute("data-copy");
-      const label = btn.getAttribute("data-label") || "thông tin";
+  document.querySelectorAll('.copy-btn').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const value = btn.dataset.copy;
       if (!value) return;
       try {
-        await copyText(value);
-        showToast(`Đã sao chép ${label}: ${value}`);
+        await navigator.clipboard.writeText(value);
+        showToast(`[OK] Đã sao chép: ${value}`);
       } catch {
-        showToast("Không thể sao chép tự động, vui lòng sao chép thủ công.");
+        showToast(`[ERR] Không thể sao chép tự động`);
       }
     });
   });
 
-  /* ------------------------------------------------------------------------
-     4. Active Nav Scroll-Spy & Subtle Scroll Reveal
-     ------------------------------------------------------------------------ */
-  const navLinks = Array.from(document.querySelectorAll(".nav-link"));
-  let navLockUntil = 0;
+  // Certificate modal
+  const modal = document.getElementById('certModal');
+  const modalImg = document.getElementById('certModalImg');
+  const modalTitle = document.getElementById('certModalTitle');
+  const modalMeta = document.getElementById('certModalMeta');
+  const modalClose = document.getElementById('certModalClose');
 
-  function setActiveNavById(id) {
-    navLinks.forEach((link) => {
-      link.classList.toggle("active", link.getAttribute("href") === `#${id}`);
-    });
+  function openCert(el) {
+    if (!modal || !el.dataset.cert) return;
+    modalImg.src = el.dataset.cert;
+    modalImg.alt = el.dataset.certTitle || '';
+    modalTitle.textContent = el.dataset.certTitle || '';
+    modalMeta.textContent = el.dataset.certMeta || '';
+    modal.hidden = false;
   }
 
-  navLinks.forEach((link) => {
-    link.addEventListener("click", () => {
-      const targetId = (link.getAttribute("href") || "").replace(/^#/, "");
-      if (targetId) {
-        setActiveNavById(targetId);
-        navLockUntil = Date.now() + 700;
-      }
-    });
-  });
-
-  function updateActiveNav() {
-    if (Date.now() < navLockUntil) return;
-
-    const isStacked = window.innerWidth <= 900;
-    const candidateIds = isStacked
-      ? ["profile", "experience", "skills", "education"]
-      : ["profile", "experience", "education"];
-
-    const scrollTop = window.scrollY;
-    const viewportOffset = 140;
-    let currentId = "profile";
-
-    candidateIds.forEach((id) => {
-      const el = document.getElementById(id);
-      if (!el) return;
-      const docTop = el.getBoundingClientRect().top + scrollTop;
-      if (docTop <= scrollTop + viewportOffset) {
-        currentId = id;
-      }
-    });
-
-    setActiveNavById(currentId);
+  function closeCert() {
+    if (!modal) return;
+    modal.hidden = true;
+    modalImg.src = '';
   }
 
-  window.addEventListener("scroll", updateActiveNav, { passive: true });
-  window.addEventListener("resize", updateActiveNav, { passive: true });
-  updateActiveNav();
-
-  // Progressive scroll reveal with generous rootMargin
-  const prefersReducedMotion =
-    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  if (!prefersReducedMotion && "IntersectionObserver" in window) {
-    document.documentElement.classList.add("js-animate");
-    const revealEls = document.querySelectorAll(".reveal");
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.04, rootMargin: "0px 0px 80px 0px" }
-    );
-
-    revealEls.forEach((el) => observer.observe(el));
-  }
-
-  /* ------------------------------------------------------------------------
-     6. Certificate Hover Preview Popover & Fullscreen Lightbox Modal
-     ------------------------------------------------------------------------ */
-  const certItems = Array.from(document.querySelectorAll(".cert-item[data-cert]"));
-  const certPopover = document.getElementById("certPopover");
-  const certPopoverImg = document.getElementById("certPopoverImg");
-  const certPopoverTitle = document.getElementById("certPopoverTitle");
-  const certPopoverMeta = document.getElementById("certPopoverMeta");
-
-  const certModal = document.getElementById("certModal");
-  const certModalImg = document.getElementById("certModalImg");
-  const certModalTitle = document.getElementById("certModalTitle");
-  const certModalMeta = document.getElementById("certModalMeta");
-  const certModalClose = document.getElementById("certModalClose");
-
-  let activeCertAnchor = null;
-  let lastFocusedEl = null;
-
-  function canUseHoverPopover() {
-    return (
-      window.innerWidth > 900 &&
-      window.matchMedia &&
-      window.matchMedia("(hover: hover)").matches
-    );
-  }
-
-  function positionCertPopover(anchor) {
-    if (!certPopover || !anchor) return;
-    const rect = anchor.getBoundingClientRect();
-    const isPortrait = anchor.getAttribute("data-cert-ratio") === "portrait";
-    const popW = certPopover.offsetWidth || (isPortrait ? 340 : 440);
-    const popH = certPopover.offsetHeight || (isPortrait ? 470 : 350);
-    const gap = 16;
-
-    let left = rect.right + gap;
-    if (left + popW > window.innerWidth - 16) {
-      left = Math.max(16, rect.left - popW - gap);
-    }
-
-    let top = rect.top + rect.height / 2 - popH / 2;
-    const minTop = 76;
-    const maxTop = Math.max(minTop, window.innerHeight - popH - 16);
-    top = Math.min(Math.max(top, minTop), maxTop);
-
-    certPopover.style.left = `${Math.round(left)}px`;
-    certPopover.style.top = `${Math.round(top)}px`;
-  }
-
-  function showCertPopover(item) {
-    if (!certPopover || !certPopoverImg || !canUseHoverPopover()) return;
-    if (certModal && !certModal.hidden) return;
-
-    const src = item.getAttribute("data-cert");
-    const title = item.getAttribute("data-cert-title") || "";
-    const meta = item.getAttribute("data-cert-meta") || "";
-    const isPortrait = item.getAttribute("data-cert-ratio") === "portrait";
-    if (!src) return;
-
-    activeCertAnchor = item;
-    certPopover.classList.toggle("is-portrait", isPortrait);
-    if (certPopoverTitle) certPopoverTitle.textContent = title;
-    if (certPopoverMeta) certPopoverMeta.textContent = meta;
-    certPopoverImg.alt = `Chứng chỉ ${title}`;
-
-    if (certPopoverImg.getAttribute("src") !== src) {
-      certPopoverImg.src = src;
-    }
-
-    positionCertPopover(item);
-    certPopover.classList.add("is-visible");
-    certPopover.setAttribute("aria-hidden", "false");
-  }
-
-  function hideCertPopover() {
-    if (!certPopover) return;
-    activeCertAnchor = null;
-    certPopover.classList.remove("is-visible");
-    certPopover.setAttribute("aria-hidden", "true");
-  }
-
-  if (certPopoverImg) {
-    certPopoverImg.addEventListener("load", () => {
-      if (activeCertAnchor && certPopover && certPopover.classList.contains("is-visible")) {
-        positionCertPopover(activeCertAnchor);
-      }
-    });
-  }
-
-  function openCertModal(item) {
-    if (!certModal || !certModalImg) return;
-    const src = item.getAttribute("data-cert");
-    const title = item.getAttribute("data-cert-title") || "";
-    const meta = item.getAttribute("data-cert-meta") || "";
-    if (!src) return;
-
-    hideCertPopover();
-    lastFocusedEl = document.activeElement;
-
-    certModalImg.src = src;
-    certModalImg.alt = `Chứng chỉ ${title}`;
-    if (certModalTitle) certModalTitle.textContent = title;
-    if (certModalMeta) certModalMeta.textContent = meta;
-
-    certModal.hidden = false;
-    document.body.style.overflow = "hidden";
-    if (certModalClose) certModalClose.focus();
-  }
-
-  function closeCertModal() {
-    if (!certModal || certModal.hidden) return;
-    certModal.hidden = true;
-    document.body.style.overflow = "";
-    if (lastFocusedEl && typeof lastFocusedEl.focus === "function") {
-      lastFocusedEl.focus();
-    }
-  }
-
-  certItems.forEach((item) => {
-    item.addEventListener("mouseenter", () => showCertPopover(item));
-    item.addEventListener("mouseleave", hideCertPopover);
-    item.addEventListener("focus", () => showCertPopover(item));
-    item.addEventListener("blur", hideCertPopover);
-    item.addEventListener("click", () => openCertModal(item));
-    item.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
+  document.querySelectorAll('.cert-row.has-preview').forEach(item => {
+    item.addEventListener('click', () => openCert(item));
+    item.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
-        openCertModal(item);
+        openCert(item);
       }
     });
   });
 
-  if (certModalClose) {
-    certModalClose.addEventListener("click", closeCertModal);
-  }
-
-  if (certModal) {
-    certModal.addEventListener("click", (e) => {
-      if (e.target === certModal) closeCertModal();
+  if (modalClose) modalClose.addEventListener('click', closeCert);
+  if (modal) {
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeCert();
     });
   }
-
-  window.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") {
-      closeCertModal();
-      hideCertPopover();
-    }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal && !modal.hidden) closeCert();
   });
-
-  window.addEventListener("scroll", hideCertPopover, { passive: true });
-  window.addEventListener("resize", hideCertPopover, { passive: true });
 })();
