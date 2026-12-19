@@ -52,7 +52,6 @@
      ------------------------------------------------------------------------ */
   if (printBtn) {
     printBtn.addEventListener("click", () => {
-      clearSkillHighlight();
       window.print();
     });
   }
@@ -102,81 +101,9 @@
   });
 
   /* ------------------------------------------------------------------------
-     4. Interactive Skill-to-Experience Cross-Highlighting
-     ------------------------------------------------------------------------ */
-  const skillTags = Array.from(document.querySelectorAll(".skill-tag[data-filter]"));
-  const timelineItems = Array.from(document.querySelectorAll(".timeline-item[data-tags]"));
-  const pillarCards = Array.from(document.querySelectorAll(".pillar-card[data-tags]"));
-  const filterBar = document.getElementById("filterBar");
-  const filterLabel = document.getElementById("filterLabel");
-  const clearFilterBtn = document.getElementById("clearFilterBtn");
-
-  let activeFilter = null;
-
-  function clearSkillHighlight() {
-    activeFilter = null;
-    skillTags.forEach((tag) => tag.classList.remove("is-active"));
-    timelineItems.forEach((item) => item.classList.remove("is-highlighted", "is-dimmed"));
-    pillarCards.forEach((card) => card.classList.remove("is-highlighted", "is-dimmed"));
-    if (filterBar) filterBar.hidden = true;
-  }
-
-  function applySkillHighlight(filterKey, labelText, clickedBtn) {
-    if (activeFilter === filterKey && clickedBtn.classList.contains("is-active")) {
-      clearSkillHighlight();
-      return;
-    }
-
-    activeFilter = filterKey;
-    skillTags.forEach((tag) => {
-      tag.classList.toggle("is-active", tag === clickedBtn);
-    });
-
-    let firstMatchedEl = null;
-
-    timelineItems.forEach((item) => {
-      const tags = (item.getAttribute("data-tags") || "").split(/\s+/);
-      const matched = tags.includes(filterKey);
-      item.classList.toggle("is-highlighted", matched);
-      item.classList.toggle("is-dimmed", !matched);
-      if (matched && !firstMatchedEl) firstMatchedEl = item;
-    });
-
-    pillarCards.forEach((card) => {
-      const tags = (card.getAttribute("data-tags") || "").split(/\s+/);
-      const matched = tags.includes(filterKey);
-      card.classList.toggle("is-highlighted", matched);
-      card.classList.toggle("is-dimmed", !matched);
-    });
-
-    if (filterBar && filterLabel) {
-      filterLabel.textContent = labelText;
-      filterBar.hidden = false;
-    }
-
-    if (window.innerWidth <= 900 && firstMatchedEl) {
-      firstMatchedEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    }
-  }
-
-  skillTags.forEach((tag) => {
-    tag.addEventListener("click", () => {
-      const key = tag.getAttribute("data-filter");
-      if (!key) return;
-      applySkillHighlight(key, tag.textContent.trim(), tag);
-    });
-  });
-
-  if (clearFilterBtn) {
-    clearFilterBtn.addEventListener("click", clearSkillHighlight);
-  }
-
-  /* ------------------------------------------------------------------------
-     5. Active Nav Scroll-Spy & Subtle Scroll Reveal
+     4. Active Nav Scroll-Spy & Subtle Scroll Reveal
      ------------------------------------------------------------------------ */
   const navLinks = Array.from(document.querySelectorAll(".nav-link"));
-  const navLens = document.getElementById("navLens");
-  const navContainer = document.querySelector(".nav-links");
   let navLockUntil = 0;
 
   function setActiveNavById(id) {
